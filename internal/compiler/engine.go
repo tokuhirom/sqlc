@@ -85,7 +85,7 @@ func NewCompiler(conf config.SQL, combo config.CombinedSettings, parserOpts opts
 	case config.EnginePostgreSQL:
 		parser := postgresql.NewParser()
 		c.parser = parser
-		c.catalog = postgresql.NewCatalog()
+		c.catalog = postgresql.NewCatalog(combo.Package.DefaultSchema)
 		c.selector = newDefaultSelector()
 
 		if databaseOnlyMode {
